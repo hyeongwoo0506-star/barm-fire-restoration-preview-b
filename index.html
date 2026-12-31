@@ -193,7 +193,7 @@
     /* 영문 대문자 라벨 → 한글 */
     .m-ko { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; }
     /* 12px 안내 글자 → 14px */
-    .m-14 { font-size: 14px !important; line-height: 1.5 !important; }
+    .fs-m14 { font-size: 14px !important; line-height: 1.5 !important; }
   }
 </style>
 
@@ -552,10 +552,10 @@
             <!-- 대형 2단 비교 하이라이트 박스 (보험 유무별 최선 솔루션) -->
             <div class="mt-14 reveal">
                 <div class="text-center mb-7">
-                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] text-white text-xs sm:text-sm font-bold">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <p class="flex flex-col sm:flex-row items-center justify-center gap-2 text-[#0F172A] text-[17px] sm:text-lg font-semibold leading-[1.5]" style="text-wrap:balance">
+                        <svg class="w-5 h-5 shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
                         <span>보험이 있든 없든, 바름은 고객님의 상황에서 최선의 답을 찾습니다</span>
-                    </span>
+                    </p>
                 </div>
 
                 <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
@@ -563,10 +563,7 @@
                     <div class="rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] text-white p-8 sm:p-10 shadow-2xl border border-blue-400/30 relative overflow-hidden flex flex-col justify-between">
                         <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
                         <div class="relative z-10 space-y-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="px-3.5 py-1.5 rounded-full bg-white/20 text-white text-xs font-bold">CASE A. 화재보험이 있으신 경우</span>
-                                <span class="px-3 py-1 rounded-lg bg-white text-[#2563EB] text-xs font-bold">보험 보장에 최선</span>
-                            </div>
+                            <p class="text-sm font-bold text-blue-100">CASE A · 화재보험이 있으신 경우</p>
                             <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
                                 누락 없는 정밀 진단으로<br>정당한 보장 권리를 지킵니다
                             </h3>
@@ -585,10 +582,7 @@
                     <div class="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#431407] text-white p-8 sm:p-10 shadow-2xl border border-orange-500/30 relative overflow-hidden flex flex-col justify-between">
                         <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#EA580C]/20 blur-2xl pointer-events-none"></div>
                         <div class="relative z-10 space-y-5">
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="px-3.5 py-1.5 rounded-full bg-[#EA580C]/25 border border-orange-400/30 text-orange-300 text-xs font-bold">CASE B. 화재보험이 없으신 경우</span>
-                                <span class="px-3 py-1 rounded-lg bg-[#EA580C] text-white text-xs font-bold">없는 상황에서도 최선의 방법 제시</span>
-                            </div>
+                            <p class="text-sm font-bold text-orange-300">CASE B · 화재보험이 없으신 경우</p>
                             <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
                                 <span class="m-line">보험이 없어도</span> <span class="m-line">막막해하지 마세요,</span><br class="hidden sm:block"> <span class="m-line">현실적인 최선의 해법을 찾습니다</span>
                             </h3>
@@ -1000,7 +994,7 @@
             <!-- 기존 특수청소(쓰레기집·유품정리·고독사) 바로가기 배너 -->
             <div class="reveal rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div>
-                    <span class="inline-block px-2.5 py-1 rounded bg-orange-100 text-[#EA580C] text-xs font-bold mb-1.5">일반 특수청소 별도 안내</span>
+                    <p class="text-sm font-bold text-[#C2410C] mb-1.5">일반 특수청소 별도 안내</p>
                     <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">쓰레기집 청소·유품정리·고독사 특수청소가 필요하신가요?</h3>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-[1.7]">일반 특수청소 문의는 기존 '특수청소바름' 공식 홈페이지에서 전문 상담을 진행합니다.</p>
                 </div>
@@ -1375,7 +1369,7 @@
   document.querySelectorAll('footer p').forEach(p => small.push(p));
   function applyRead() {
     swaps.forEach(([el, en, ko]) => { el.textContent = mq.matches ? ko : en; el.classList.toggle('m-ko', mq.matches); });
-    small.forEach(el => el.classList.toggle('m-14', mq.matches));
+    small.forEach(el => el.classList.toggle('fs-m14', mq.matches));
   }
   applyRead(); mq.addEventListener('change', applyRead);
 })();
