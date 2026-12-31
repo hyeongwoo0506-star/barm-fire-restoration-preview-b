@@ -172,6 +172,7 @@
 
                 <!-- 중앙 메뉴 (데스크톱) -->
                 <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-300">
+                    <a href="#rocket" class="text-orange-300 hover:text-orange-200 font-bold transition-colors flex items-center gap-1.5"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>로켓 복구</a>
                     <a href="#empathy-solution" class="hover:text-white transition-colors">당면과제 해결</a>
                     <a href="#why-barm" class="hover:text-white transition-colors">바름의 강점</a>
                     <a href="#process" class="hover:text-white transition-colors">진행절차</a>
@@ -201,6 +202,7 @@
 
         <!-- 모바일 드롭다운 메뉴 -->
         <div id="mobile-menu" class="hidden xl:hidden bg-[#1E293B] border-t border-slate-700 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#rocket" class="mobile-link flex items-center gap-2 px-4 py-3 rounded-xl text-orange-300 hover:bg-slate-800 font-bold text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>로켓 복구</a>
             <a href="#empathy-solution" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">당면과제 해결</a>
             <a href="#why-barm" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">바름의 강점</a>
             <a href="#process" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">진행절차</a>
@@ -233,8 +235,8 @@
                 <!-- 좌측: 3분 브리핑 훅 + 메인 카피 + CTA (군더더기 없이 간결하게 구성) -->
                 <div class="lg:col-span-6 space-y-6">
                     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-orange-300 backdrop-blur-sm">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse"></span>
-                        <span>긴급한 당신에게, 딱 3분만 시간 내주세요</span>
+                        <svg class="w-4 h-4 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                        <span><strong class="text-orange-200">로켓 복구</strong> · 긴급한 당신에게, 딱 3분만 시간 내주세요</span>
                     </div>
 
                     <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.32] tracking-[-0.03em] text-white">
@@ -244,7 +246,8 @@
 
                     <p class="text-slate-300 text-base sm:text-lg leading-[1.75]">
                         화재의 흔적을 지우고, 가장 빠르게 일상으로 돌려드립니다.<br class="hidden sm:block">
-                        현장 특수 복구부터 설비 유지보수까지, 바름이 처음부터 끝까지 책임집니다.
+                        현장 특수 복구부터 설비 유지보수까지, 바름이 처음부터 끝까지 책임집니다.<br class="hidden sm:block">
+                        접수부터 일상 복귀까지 기다림을 줄인 <strong class="font-bold text-orange-300 whitespace-nowrap">로켓 복구</strong>로 진행합니다.
                     </p>
 
                     <!-- 메인 CTA -->
@@ -331,13 +334,13 @@
                             <!-- Scene 04 -->
                             <div class="reel-slide p-7 sm:p-9 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#064E3B]" data-scene="3">
                                 <div class="flex items-center justify-between">
-                                    <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold">04 · 빠른 일상 복귀</span>
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold">04 · 로켓 복구</span>
                                     <span class="text-slate-400 text-xs font-bold">04 / 04</span>
                                 </div>
                                 <div class="my-auto space-y-4">
                                     <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center "><svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
                                     <h3 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
-                                        가정집부터 B2B·관공서까지<br>빠른 일상 복귀
+                                        가정집부터 B2B·관공서까지<br>로켓 복구로 빠른 일상 복귀
                                     </h3>
                                     <p class="text-slate-300 text-[15px] leading-[1.75]">
                                         아파트·주택은 물론 공장 생산라인과 공공기관·학교 시설까지 신속하고 안전하게 원래의 공간으로 되돌려 드립니다.
@@ -358,7 +361,7 @@
                                 03. 특수장비
                             </button>
                             <button type="button" onclick="selectReelScene(3)" class="reel-nav-btn py-3.5 px-2 text-center border-t-2 border-transparent text-slate-400 hover:text-slate-200 text-xs sm:text-xs font-semibold transition-colors">
-                                04. 일상복귀
+                                04. 로켓복구
                             </button>
                         </div>
                     </div>
@@ -376,6 +379,64 @@
                 <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs sm:text-sm font-bold">SBS &lt;그것이 알고싶다&gt;</span>
                 <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs sm:text-sm font-bold">MBN &lt;홈런&gt;</span>
                 <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs sm:text-sm font-bold">KBS &lt;생생정보통&gt;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         로켓 복구: 접수부터 일상 복귀까지 멈춤 없이
+    ================================================================== -->
+    <section id="rocket" class="py-16 lg:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal relative overflow-hidden rounded-3xl bg-[#0F172A] text-white p-7 sm:p-10 lg:p-14 border border-orange-500/30 shadow-xl">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 lg:items-center">
+                    <div class="lg:col-span-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EA580C]/20 border border-orange-400/30 text-orange-300 font-bold text-sm"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>로켓 복구</span>
+                        <h2 class="mt-5 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.35]">기다리는 시간까지 줄이는<br><span class="text-orange-400">바름의 로켓 복구</span></h2>
+                        <p class="mt-5 text-slate-300 text-[15px] sm:text-base leading-[1.75]">화재 피해는 시간이 지날수록 그을음과 냄새가 깊이 배어 복구가 어려워집니다. 바름은 접수부터 일상 복귀까지 멈추지 않고 한 번에 진행합니다.</p>
+                    </div>
+                    <ul class="lg:col-span-7 grid gap-3">
+                        <li class="flex gap-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <span class="w-11 h-11 rounded-xl bg-[#C2410C] text-white flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">24시간 접수, 바로 출동</h3>
+                                <p class="mt-1.5 text-slate-300 text-[15px] leading-[1.7]">연락을 받으면 바로 현장에 나가 피해 규모를 확인하고 초기 안전 조치를 합니다.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <span class="w-11 h-11 rounded-xl bg-[#2563EB] text-white flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">진단·보험·시공을 한 팀에서</h3>
+                                <p class="mt-1.5 text-slate-300 text-[15px] leading-[1.7]">업체를 따로 찾고 일정을 맞추느라 기다릴 필요가 없습니다. 손해사정 연계부터 특수 세척까지 바름이 이어서 진행합니다.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <span class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">빠른 일상 복귀</h3>
+                                <p class="mt-1.5 text-slate-300 text-[15px] leading-[1.7]">남은 냄새와 분진까지 최종 점검을 마치고, 바로 생활하실 수 있는 공간으로 돌려드립니다.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <ol class="relative mt-10 lg:mt-12 pt-8 border-t border-white/10 grid grid-cols-5" aria-label="로켓 복구 흐름">
+                    <span class="absolute left-[10%] right-[10%] top-[52px] h-0.5 bg-gradient-to-r from-orange-500/20 to-orange-400" aria-hidden="true"></span>
+                    <li class="relative flex flex-col items-center gap-2.5 text-center text-sm font-bold text-slate-300">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center bg-[#0F172A] border-2 border-orange-400 text-orange-300 text-sm">1</span>접수
+                    </li>
+                    <li class="relative flex flex-col items-center gap-2.5 text-center text-sm font-bold text-slate-300">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center bg-[#0F172A] border-2 border-orange-400 text-orange-300 text-sm">2</span>출동
+                    </li>
+                    <li class="relative flex flex-col items-center gap-2.5 text-center text-sm font-bold text-slate-300">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center bg-[#0F172A] border-2 border-orange-400 text-orange-300 text-sm">3</span>진단
+                    </li>
+                    <li class="relative flex flex-col items-center gap-2.5 text-center text-sm font-bold text-slate-300">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center bg-[#0F172A] border-2 border-orange-400 text-orange-300 text-sm">4</span>시공
+                    </li>
+                    <li class="relative flex flex-col items-center gap-2.5 text-center text-sm font-bold text-orange-300">
+                        <span class="w-10 h-10 rounded-full flex items-center justify-center bg-[#C2410C] text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></span>일상 복귀
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
@@ -551,8 +612,8 @@
     <section id="process" class="py-20 lg:py-28 bg-[#0F172A] text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto reveal">
-                <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-blue-300 font-bold text-xs tracking-[0.08em] uppercase mb-3">ONE-STOP PROCESS</span>
-                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">원스톱 화재복구 진행 절차 (4-Step)</h2>
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-orange-300 font-bold text-xs tracking-[0.08em] uppercase mb-3">ROCKET RECOVERY PROCESS</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">원스톱 <span class="text-orange-400">로켓 복구</span> 진행 절차 (4-Step)</h2>
                 <p class="mt-3 text-slate-300 text-sm sm:text-base leading-[1.7]">
                     긴급 접수부터 보험·행정 연계, 특수 복구 시공, 최종 일상 복귀까지 한 번에 진행됩니다.
                 </p>
