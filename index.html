@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화재복구 특수청소 전문기업 바름 (BARM)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard Web Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#090E1A',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        softgray: '#F8FAFC',
+                        urgent: {
+                            DEFAULT: '#EA580C',
+                            light: '#F97316',
+                            hover: '#C2410C',
+                        },
+                        restore: {
+                            DEFAULT: '#2563EB',
+                            hover: '#1D4ED8',
+                        },
+                        naver: {
+                            DEFAULT: '#03C75A',
+                            hover: '#02B150',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+            letter-spacing: -0.01em;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        /* 스크롤 페이드인 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 시네마틱 릴 장면 전환 */
+        .reel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.03);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            pointer-events: none;
+        }
+        .reel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* 탭 진행 바 애니메이션 */
+        .progress-fill {
+            width: 0%;
+            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Before & After 슬라이더 */
+        .ba-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .ba-before {
+            position: absolute;
+            inset: 0;
+            clip-path: inset(0 50% 0 0);
+        }
+        .ba-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: #FFFFFF;
+            cursor: ew-resize;
+            transform: translateX(-50%);
+            box-shadow: 0 0 18px rgba(15, 23, 42, 0.65);
+            z-index: 20;
+        }
+        .ba-handle-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            background: #2563EB;
+            border: 3px solid #FFFFFF;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .ba-handle:hover .ba-handle-btn,
+        .ba-handle:active .ba-handle-btn {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #EA580C;
+        }
+
+        /* 긴급 버튼 펄스 */
+        @keyframes softPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.48); }
+            50% { box-shadow: 0 0 0 12px rgba(234, 88, 12, 0); }
+        }
+        .pulse-urgent {
+            animation: softPulse 2.2s infinite;
+        }
+        h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
+        p { text-wrap: pretty; }
+        .tabular-nums, a[href^="tel:"] { font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#2563EB] selection:text-white">
+
+    <!-- =================================================================
+         상단 고정 헤더 (GNB)
+    ================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 로고 -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] flex items-center justify-center shadow-lg border border-blue-400/20">
+                        <span class="text-white font-bold text-lg tracking-tighter">B</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-white font-bold text-xl tracking-[0.08em] leading-none group-hover:text-blue-400 transition-colors">BARM</span>
+                        <span class="text-slate-300 text-xs sm:text-xs font-medium mt-1">화재복구·특수청소 전문기업 바름</span>
+                    </div>
+                </a>
+
+                <!-- 중앙 메뉴 (데스크톱) -->
+                <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-300">
+                    <a href="#empathy-solution" class="hover:text-white transition-colors">당면과제 해결</a>
+                    <a href="#why-barm" class="hover:text-white transition-colors">바름의 강점</a>
+                    <a href="#process" class="hover:text-white transition-colors">진행절차</a>
+                    <a href="#services" class="hover:text-white transition-colors">서비스 영역</a>
+                    <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link text-[#03C75A] hover:text-emerald-300 font-bold transition-colors flex items-center gap-1">
+                        <span>포트폴리오 ↗</span>
+                    </a>
+                </nav>
+
+                <!-- 우측 버튼 -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <button type="button" onclick="openBarmModal()" class="px-3.5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all">
+                        특수청소(쓰레기집) ↗
+                    </button>
+                    <a href="tel:1544-9399" class="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold shadow-lg shadow-orange-950/30 transition-all flex items-center gap-2">
+                        
+                        <span>1544-9399 긴급상담</span>
+                    </a>
+                </div>
+
+                <!-- 모바일 메뉴 토글 -->
+                <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-[#1E293B] transition-colors" aria-label="메뉴 열기">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-[#1E293B] border-t border-slate-700 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+            <a href="#empathy-solution" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">당면과제 해결</a>
+            <a href="#why-barm" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">바름의 강점</a>
+            <a href="#process" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">진행절차</a>
+            <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-semibold text-sm">서비스 영역</a>
+            <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link mobile-link block px-4 py-3 rounded-xl text-[#03C75A] hover:bg-slate-800 font-bold text-sm">포트폴리오 (네이버 블로그 ↗)</a>
+            <div class="pt-3 border-t border-slate-700 flex flex-col gap-2.5">
+                <a href="tel:1544-9399" class="w-full py-3.5 rounded-xl bg-[#EA580C] text-white font-bold text-sm text-center">
+                    24시간 긴급 상담 1544-9399
+                </a>
+                <button type="button" onclick="openBarmModal()" class="w-full py-3 rounded-xl bg-[#0F172A] text-slate-200 font-bold text-sm border border-slate-700">
+                    특수청소(쓰레기집) ↗
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================
+         Section 1. 히어로 배너 (4장면 시네마틱 릴 + 3분 브리핑 훅)
+    ================================================================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-[#0F172A] text-white overflow-hidden">
+        <!-- 배경 그래픽 -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-[#2563EB]/20 blur-3xl"></div>
+            <div class="absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full bg-[#EA580C]/15 blur-3xl"></div>
+            <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#FFFFFF 1px, transparent 1px); background-size: 28px 28px;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- 좌측: 3분 브리핑 훅 + 메인 카피 + CTA (군더더기 없이 간결하게 구성) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-bold text-orange-300 backdrop-blur-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#EA580C] animate-pulse"></span>
+                        <span>긴급한 당신에게, 딱 3분만 시간 내주세요</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-[46px] font-bold leading-[1.32] tracking-[-0.03em] text-white">
+                        왜 바름이어야 하는가,<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">딱 3분이면 충분합니다.</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-[1.75]">
+                        화재의 흔적을 지우고, 가장 빠르게 일상으로 돌려드립니다.<br class="hidden sm:block">
+                        현장 특수 복구부터 설비 유지보수까지, 바름이 처음부터 끝까지 책임집니다.
+                    </p>
+
+                    <!-- 메인 CTA -->
+                    <div class="pt-3 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+                        <a href="tel:1544-9399" class="px-7 py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-base whitespace-nowrap shadow-xl shadow-orange-950/40 transition-all flex items-center justify-center gap-2 pulse-urgent">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                            <span>24시간 긴급 상담 1544-9399</span>
+                        </a>
+                        <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link px-6 py-4 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white font-bold text-base shadow-lg shadow-emerald-950/40 transition-all flex items-center justify-center gap-2">
+                            <span class="px-1.5 py-0.5 rounded bg-white text-[#03C75A] font-bold text-xs leading-none">N</span>
+                            <span class="whitespace-nowrap">블로그 포트폴리오 보기 ↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 우측: 4장면 자동 전환 시네마틱 릴 (영상 링크 없음) -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-3xl bg-[#1E293B] border border-slate-700/80 shadow-2xl overflow-hidden">
+                        <!-- 릴 상단 컨트롤 바 -->
+                        <div class="px-5 py-3.5 bg-[#090E1A]/85 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span>
+                                <span class="text-xs font-bold text-slate-300 tracking-[0.08em] uppercase">BARM 3-MIN BRIEFING REEL</span>
+                            </div>
+                            <button id="reel-toggle-btn" type="button" onclick="toggleReelPlay()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors flex items-center gap-1.5">
+                                <span id="reel-toggle-icon">⏸</span>
+                                <span id="reel-toggle-text">일시정지</span>
+                            </button>
+                        </div>
+
+                        <!-- 릴 메인 스테이지 -->
+                        <div class="relative h-[320px] sm:h-[360px] w-full overflow-hidden">
+                            <!-- Scene 01 -->
+                            <div class="reel-slide active p-7 sm:p-9 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#172554]" data-scene="0">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-[#2563EB]/25 border border-blue-400/30 text-blue-300 text-xs font-bold">01 · 방송·언론 검증</span>
+                                    <span class="text-slate-400 text-xs font-bold">01 / 04</span>
+                                </div>
+                                <div class="my-auto space-y-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-[#2563EB]/20 border border-blue-400/30 flex items-center justify-center "><svg class="w-7 h-7 text-blue-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/></svg></div>
+                                    <h3 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                                        방송·언론이 검증한<br>특수청소·복구 전문성
+                                    </h3>
+                                    <p class="text-slate-300 text-[15px] leading-[1.75]">
+                                        EBS &lt;극한직업&gt;, SBS &lt;그것이 알고싶다&gt; 등 다수 방송 출연으로 입증된 현장 대응력과 기술력을 보유하고 있습니다.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Scene 02 -->
+                            <div class="reel-slide p-7 sm:p-9 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#431407]" data-scene="1">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-[#EA580C]/25 border border-orange-400/30 text-orange-300 text-xs font-bold">02 · 항목별 정밀 진단</span>
+                                    <span class="text-slate-400 text-xs font-bold">02 / 04</span>
+                                </div>
+                                <div class="my-auto space-y-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-[#EA580C]/20 border border-orange-400/30 flex items-center justify-center "><svg class="w-7 h-7 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
+                                    <h3 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                                        모르면 놓치는 피해까지 찾아내는<br>항목별 정밀 진단
+                                    </h3>
+                                    <p class="text-slate-300 text-[15px] leading-[1.75]">
+                                        의류·가재도구·마감재부터 눈에 보이지 않는 가전 내부 2차 피해까지 단 하나도 빠짐없이 꼼꼼하게 확인합니다.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Scene 03 -->
+                            <div class="reel-slide p-7 sm:p-9 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0C4A6E]" data-scene="2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold">03 · 특수 장비 복원</span>
+                                    <span class="text-slate-400 text-xs font-bold">03 / 04</span>
+                                </div>
+                                <div class="my-auto space-y-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center "><svg class="w-7 h-7 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+                                    <h3 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                                        샌드블라스트·드라이아이스<br>특수 장비 복원
+                                    </h3>
+                                    <p class="text-slate-300 text-[15px] leading-[1.75]">
+                                        모재 손상 없는 비파괴 특수 세척 공법과 전문 탈취 시스템으로 그을음과 유해 냄새를 근본적으로 제거합니다.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Scene 04 -->
+                            <div class="reel-slide p-7 sm:p-9 flex flex-col justify-between bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#064E3B]" data-scene="3">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold">04 · 빠른 일상 복귀</span>
+                                    <span class="text-slate-400 text-xs font-bold">04 / 04</span>
+                                </div>
+                                <div class="my-auto space-y-4">
+                                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center "><svg class="w-7 h-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+                                    <h3 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                                        가정집부터 B2B·관공서까지<br>빠른 일상 복귀
+                                    </h3>
+                                    <p class="text-slate-300 text-[15px] leading-[1.75]">
+                                        아파트·주택은 물론 공장 생산라인과 공공기관·학교 시설까지 신속하고 안전하게 원래의 공간으로 되돌려 드립니다.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 1~4 장면 선택 탭 -->
+                        <div class="grid grid-cols-4 bg-[#090E1A] border-t border-slate-800">
+                            <button type="button" onclick="selectReelScene(0)" class="reel-nav-btn py-3.5 px-2 text-center border-t-2 border-[#EA580C] text-white text-xs sm:text-xs font-bold transition-colors">
+                                01. 방송검증
+                            </button>
+                            <button type="button" onclick="selectReelScene(1)" class="reel-nav-btn py-3.5 px-2 text-center border-t-2 border-transparent text-slate-400 hover:text-slate-200 text-xs sm:text-xs font-semibold transition-colors">
+                                02. 정밀진단
+                            </button>
+                            <button type="button" onclick="selectReelScene(2)" class="reel-nav-btn py-3.5 px-2 text-center border-t-2 border-transparent text-slate-400 hover:text-slate-200 text-xs sm:text-xs font-semibold transition-colors">
+                                03. 특수장비
+                            </button>
+                            <button type="button" onclick="selectReelScene(3)" class="reel-nav-btn py-3.5 px-2 text-center border-t-2 border-transparent text-slate-400 hover:text-slate-200 text-xs sm:text-xs font-semibold transition-colors">
+                                04. 일상복귀
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 히어로 바로 하단: 정적 미디어 출연 검증 바 (클릭 영상 없음) -->
+    <section class="py-7 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <span class="text-xs font-bold text-slate-400 uppercase">특수청소·현장복구 분야 다수 방송 출연 및 언론 보도</span>
+                <span class="px-4 py-1.5 rounded-full bg-[#0F172A] text-white text-xs sm:text-sm font-bold">EBS &lt;극한직업&gt;</span>
+                <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs sm:text-sm font-bold">SBS &lt;그것이 알고싶다&gt;</span>
+                <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs sm:text-sm font-bold">MBN &lt;홈런&gt;</span>
+                <span class="px-4 py-1.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs sm:text-sm font-bold">KBS &lt;생생정보통&gt;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         Section 2. 고객의 당면 과제 공감 및 해결 (의식주·행정) + 보험 유무별 최선 솔루션
+    ================================================================== -->
+    <section id="empathy-solution" class="py-20 lg:py-28 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 섹션 헤더 -->
+            <div class="text-center max-w-4xl mx-auto reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-orange-100 text-[#EA580C] font-bold text-xs tracking-[0.08em] uppercase mb-4">IMMEDIATE PROBLEM SOLVING</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-snug">
+                    "당장 오늘 밤은 어디서 자야 할지,<br class="hidden sm:block"> 이 그을음 묻은 옷은 어떡할지 막막하신가요?"
+                </h2>
+                <p class="mt-4 text-slate-600 text-sm sm:text-base lg:text-lg leading-[1.75]">
+                    화재 직후 가장 막막한 의식주 문제부터 복잡한 행정·보험 절차까지, 바름이 현실적인 해결책을 바로 제시합니다.
+                </p>
+            </div>
+
+            <!-- 3단 카드 구성 -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8 mt-14">
+                <!-- 카드 1 -->
+                <div class="reveal bg-white rounded-3xl p-8 shadow-lg border border-slate-200 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#2563EB] flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0F172A] mb-3 leading-snug">복잡한 행정·보험 절차,<br>혼자 고민하지 마세요</h3>
+                    <p class="text-slate-600 text-[15px] leading-[1.75]">
+                        화재 전문 독립 손해사정사와의 긴밀한 협업 체계로, 고객님이 직접 챙기기 어려운 복잡한 서류 준비와 행정 절차를 원스톱으로 지원합니다.
+                    </p>
+                </div>
+
+                <!-- 카드 2 -->
+                <div class="reveal bg-white rounded-3xl p-8 shadow-lg border border-slate-200 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0F172A] mb-3 leading-snug">그을음 세탁부터<br>임시 숙소 해결까지 꼼꼼하게</h3>
+                    <p class="text-slate-600 text-[15px] leading-[1.75]">
+                        화재 직후 가장 시급한 의류·가재도구 정리부터 보험 내 숙소비·교통비 지원 안내까지, 당장 필요한 의식주 해결 방안을 상세히 안내해 드립니다.
+                    </p>
+                </div>
+
+                <!-- 카드 3 -->
+                <div class="reveal bg-white rounded-3xl p-8 shadow-lg border border-slate-200 hover:-translate-y-1 transition-transform">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-100 text-[#0F172A] flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0F172A] mb-3 leading-snug">보험 미가입·건물 보험 여부까지<br>맞춤 대안 제시</h3>
+                    <p class="text-slate-600 text-[15px] leading-[1.75]">
+                        개인 화재보험이 없는 경우에도 아파트·상가 자체 건물 보험 적용 가능 여부를 먼저 확인하고, 현실적인 복구 대안을 함께 찾습니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 대형 2단 비교 하이라이트 박스 (보험 유무별 최선 솔루션) -->
+            <div class="mt-14 reveal">
+                <div class="text-center mb-7">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0F172A] text-white text-xs sm:text-sm font-bold">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+                        <span>보험이 있든 없든, 바름은 고객님의 상황에서 최선의 답을 찾습니다</span>
+                    </span>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- CASE A: 화재보험이 있으신 경우 (블루 테마) -->
+                    <div class="rounded-3xl bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#1D4ED8] text-white p-8 sm:p-10 shadow-2xl border border-blue-400/30 relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                        <div class="relative z-10 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-white/20 text-white text-xs font-bold">CASE A. 화재보험이 있으신 경우</span>
+                                <span class="px-3 py-1 rounded-lg bg-white text-[#2563EB] text-xs font-bold">보험 보장에 최선</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
+                                누락 없는 정밀 진단으로<br>정당한 보장 권리를 지킵니다
+                            </h3>
+                            <p class="text-blue-100 text-sm sm:text-base leading-[1.75]">
+                                보험 전문가 및 독립 손해사정사 협업을 통해 <strong class="text-white font-bold">의류·가재도구·가전 2차 피해·임시 숙소비·교통비</strong>까지 누락 없이 꼼꼼히 진단하여 정당한 보장과 복구 권리를 최대한 보호합니다.
+                            </p>
+                            <ul class="space-y-2.5 pt-2 text-sm text-blue-50 font-medium">
+                                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-[5px] shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>독립 손해사정사 연계로 객관적·체계적 피해 입증</span></li>
+                                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-[5px] shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>의류·가재도구·가전 내부 침수 및 분진 피해 꼼꼼히 체크</span></li>
+                                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-[5px] shrink-0 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>보험 내 임시 숙소비·교통비 등 의식주 지원 항목 상세 안내</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- CASE B: 화재보험이 없으신 경우 (오렌지/다크 테마) -->
+                    <div class="rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#431407] text-white p-8 sm:p-10 shadow-2xl border border-orange-500/30 relative overflow-hidden flex flex-col justify-between">
+                        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#EA580C]/20 blur-2xl pointer-events-none"></div>
+                        <div class="relative z-10 space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-[#EA580C]/25 border border-orange-400/30 text-orange-300 text-xs font-bold">CASE B. 화재보험이 없으신 경우</span>
+                                <span class="px-3 py-1 rounded-lg bg-[#EA580C] text-white text-xs font-bold">없는 상황에서도 최선의 방법 제시</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
+                                보험이 없어도 막막해하지 마세요,<br>현실적인 최선의 해법을 찾습니다
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-[1.75]">
+                                <strong class="text-white font-bold">아파트·상가 자체 건물 보험 적용 범위(공용부·인접 세대)</strong>를 최우선으로 확인하고, 비용 부담을 최소화하는 맞춤형 복구 플랜과 이웃·관리사무소 원만 합의 가이드까지 현실적인 대안을 제시합니다.
+                            </p>
+                            <ul class="space-y-2.5 pt-2 text-sm text-slate-200 font-medium">
+                                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-[5px] shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>아파트·상가 건물 자체 보험 적용 가능 여부 최우선 확인</span></li>
+                                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-[5px] shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>불필요한 공정을 제외한 비용 최소화 맞춤형 복구 플랜 설계</span></li>
+                                <li class="flex items-start gap-2.5"><svg class="w-4 h-4 mt-[5px] shrink-0 text-[#F97316]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>인접 세대·관리사무소와의 원만한 협의를 위한 실전 가이드</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         Section 3. 바름만의 3가지 차별화 포인트 (전문성·신뢰)
+    ================================================================== -->
+    <section id="why-barm" class="py-20 lg:py-28 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-blue-50 text-[#2563EB] font-bold text-xs tracking-[0.08em] uppercase mb-3">WHY BARM?</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A] leading-snug">
+                    어중간한 전문가가 아닙니다.<br>바름이어야 하는 3가지 확실한 이유
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base lg:text-lg leading-[1.7]">
+                    단순 청소를 넘어 정밀 진단과 투명한 소통으로 고객의 신뢰에 보답합니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-7 mt-14">
+                <!-- 포인트 1 -->
+                <div class="reveal bg-[#F8FAFC] rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-xs font-bold">POINT 01</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0F172A] mb-3 leading-snug">뭉뚱그린 견적 NO,<br>항목별 정밀 진단</h3>
+                    <p class="text-slate-600 text-[15px] leading-[1.75]">
+                        단순히 ‘복구 비용 얼마’로 끝내지 않습니다. 의류·가재도구·마감재 등 품목별 상태를 세세하게 분석해 고객이 정확히 이해할 수 있도록 투명하게 설명해 드립니다.
+                    </p>
+                </div>
+
+                <!-- 포인트 2 -->
+                <div class="reveal bg-[#F8FAFC] rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 rounded-lg bg-[#EA580C] text-white text-xs font-bold">POINT 02</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0F172A] mb-3 leading-snug">눈에 안 보이는 2차 피해까지<br>잡아내는 전문성</h3>
+                    <p class="text-slate-600 text-[15px] leading-[1.75]">
+                        겉보기에 멀쩡한 냉장고·세탁기라도 화재 당시 모터로 유입된 분진과 소방수 침수는 2차 화재(스파크)의 원인이 됩니다. 내부 오염 상태까지 정밀 진단해 안전한 복구를 돕습니다.
+                    </p>
+                </div>
+
+                <!-- 포인트 3 -->
+                <div class="reveal bg-[#F8FAFC] rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="px-3 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-bold">POINT 03</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#0F172A] mb-3 leading-snug">공직(교사) 출신 대표의<br>객관적이고 투명한 상담</h3>
+                    <p class="text-slate-600 text-[15px] leading-[1.75]">
+                        과장된 영업이나 불투명한 추가 비용 없이, 공직 출신의 원칙과 책임감으로 고객의 입장에서 가장 합리적이고 정확한 진행 방향을 제시합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         Section 4. 원스톱 화재복구 진행 절차 (4-Step 도식화 + 화살표)
+    ================================================================== -->
+    <section id="process" class="py-20 lg:py-28 bg-[#0F172A] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-blue-300 font-bold text-xs tracking-[0.08em] uppercase mb-3">ONE-STOP PROCESS</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold">원스톱 화재복구 진행 절차 (4-Step)</h2>
+                <p class="mt-3 text-slate-300 text-sm sm:text-base leading-[1.7]">
+                    긴급 접수부터 보험·행정 연계, 특수 복구 시공, 최종 일상 복귀까지 한 번에 진행됩니다.
+                </p>
+            </div>
+
+            <!-- 4단계 도식화 (모바일 세로 화살표 / 데스크톱 가로 화살표) -->
+            <div class="mt-14 flex flex-col lg:flex-row items-stretch justify-between gap-4">
+                <!-- STEP 01 -->
+                <div class="reveal flex-1 p-6 sm:p-7 rounded-2xl bg-[#1E293B] border border-slate-700/80 flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-[#EA580C] text-white font-bold text-base flex items-center justify-center shadow-lg">01</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 leading-snug">24시간 접수 및<br>긴급 현장 방문</h3>
+                    <p class="text-slate-300 text-[15px] leading-[1.75]">피해 규모 확인 및 초기 안전 조치를 신속하게 진행합니다.</p>
+                </div>
+
+                <!-- 화살표 1 -->
+                <div class="flex items-center justify-center text-slate-500 py-1 lg:py-0">
+                    <svg class="w-6 h-6 rotate-90 lg:rotate-0 text-[#EA580C]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </div>
+
+                <!-- STEP 02 -->
+                <div class="reveal flex-1 p-6 sm:p-7 rounded-2xl bg-[#1E293B] border border-slate-700/80 flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-[#2563EB] text-white font-bold text-base flex items-center justify-center shadow-lg">02</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 leading-snug">항목별 정밀 분석 및<br>투명 견적</h3>
+                    <p class="text-slate-300 text-[15px] leading-[1.75]">품목별 피해 내역 파악 및 맞춤형 복구 계획 수립 (보험 유무별 최적 전략 안내)</p>
+                </div>
+
+                <!-- 화살표 2 -->
+                <div class="flex items-center justify-center text-slate-500 py-1 lg:py-0">
+                    <svg class="w-6 h-6 rotate-90 lg:rotate-0 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </div>
+
+                <!-- STEP 03 -->
+                <div class="reveal flex-1 p-6 sm:p-7 rounded-2xl bg-[#1E293B] border border-slate-700/80 flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-sky-600 text-white font-bold text-base flex items-center justify-center shadow-lg">03</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 leading-snug">손해사정 연계 및<br>전문 복구 시공</h3>
+                    <p class="text-slate-300 text-[15px] leading-[1.75]">독립 손사 협업 행정 지원, 샌드블라스트·드라이아이스 특수 세척 및 탈취</p>
+                </div>
+
+                <!-- 화살표 3 -->
+                <div class="flex items-center justify-center text-slate-500 py-1 lg:py-0">
+                    <svg class="w-6 h-6 rotate-90 lg:rotate-0 text-[#03C75A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </div>
+
+                <!-- STEP 04 -->
+                <div class="reveal flex-1 p-6 sm:p-7 rounded-2xl bg-[#1E293B] border border-slate-700/80 flex flex-col">
+                    <div class="flex items-center justify-between mb-5">
+                        <span class="w-11 h-11 rounded-xl bg-[#03C75A] text-white font-bold text-base flex items-center justify-center shadow-lg">04</span>
+                        <svg class="w-6 h-6 opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 leading-snug">최종 검수 및<br>빠른 일상 복귀</h3>
+                    <p class="text-slate-300 text-[15px] leading-[1.75]">잔여 냄새·유해물질 최종 확인 후 안전한 공간으로 인도합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         Section 5. 3대 핵심 서비스 섹터 (인터랙티브 탭)
+    ================================================================== -->
+    <section id="services" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-blue-50 text-[#2563EB] font-bold text-xs tracking-[0.08em] uppercase mb-3">3 CORE SECTORS</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A]">
+                    가정집부터 B2B 공장·공공기관까지<br>바름의 3대 핵심 서비스 영역
+                </h2>
+            </div>
+
+            <div class="mt-12 max-w-5xl mx-auto reveal">
+                <!-- 탭 버튼 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8" role="tablist">
+                    <button type="button" onclick="switchServiceTab('tab-home')" id="btn-tab-home" class="service-tab-btn px-5 py-4 rounded-2xl font-bold text-sm sm:text-base bg-[#0F172A] text-white shadow-lg transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                        <span>가정집 화재복구</span>
+                    </button>
+                    <button type="button" onclick="switchServiceTab('tab-b2b')" id="btn-tab-b2b" class="service-tab-btn px-5 py-4 rounded-2xl font-bold text-sm sm:text-base bg-[#F8FAFC] text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>
+                        <span>B2B 기업·공장·설비 유지보수</span>
+                    </button>
+                    <button type="button" onclick="switchServiceTab('tab-public')" id="btn-tab-public" class="service-tab-btn px-5 py-4 rounded-2xl font-bold text-sm sm:text-base bg-[#F8FAFC] text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4z"/></svg>
+                        <span>공공기관·학교 시설 정밀 청소</span>
+                    </button>
+                </div>
+
+                <!-- 탭 패널 -->
+                <div class="bg-[#F8FAFC] rounded-3xl p-6 sm:p-10 border border-slate-200">
+                    <!-- 탭 1: 가정집 화재복구 -->
+                    <div id="tab-home" class="service-tab-panel space-y-7">
+                        <div class="grid lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3 py-1 rounded-md bg-orange-100 text-[#EA580C] text-xs font-bold">RESIDENTIAL FIRE RESTORATION</span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">가정집 화재복구</h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-[1.75]">
+                                    아파트·주택·원룸의 그을음과 탄내를 완벽하게 제거하고, 의류 세탁·임시 숙소 안내 등 화재 직후 필요한 의식주 해결까지 원스톱으로 지원합니다.
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>아파트·주택·원룸 그을음·냄새 제거</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>의류 세탁·임시 숙소 의식주 해결 지원</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>가전 내부 2차 피해 정밀 진단</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>독립 손사 협업 및 건물 보험 확인</span></div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 bg-[#0F172A] text-white p-6 sm:p-7 rounded-2xl space-y-4">
+                                <div class="text-xs font-bold text-orange-400 uppercase">가정집 복구 핵심 역량</div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>그을음·냄새 완전 탈취</span><span class="text-blue-400">100%</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#2563EB] rounded-full" data-width="100%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>가전 2차 피해 정밀 진단</span><span class="text-orange-400">98%</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#EA580C] rounded-full" data-width="98%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>보험·의식주 원스톱 지원</span><span class="text-emerald-400">원스톱</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#03C75A] rounded-full" data-width="96%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <span class="text-sm font-semibold text-slate-600">실제 가정집 화재복구 전후 사진과 작업 후기를 확인해 보세요.</span>
+                            <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link w-full sm:w-auto px-5 py-3 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white font-bold text-xs sm:text-sm text-center transition-colors">
+                                네이버 블로그 실제 시공 사례 보기 ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 탭 2: B2B 기업·공장·설비 유지보수 -->
+                    <div id="tab-b2b" class="service-tab-panel hidden space-y-7">
+                        <div class="grid lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3 py-1 rounded-md bg-blue-100 text-[#2563EB] text-xs font-bold">B2B FACTORY &amp; FACILITY CARE</span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">B2B 기업·공장·설비 유지보수</h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-[1.75]">
+                                    공장 화재 복구부터 정밀 생산라인 오버홀, 수처리·대기 설비 정밀 청소까지. 비파괴 특수 세척 공법으로 가동 중단 손실을 최소화합니다.
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>공장·창고 긴급 화재 복구</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>산업 생산라인 오버홀·정비</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>수처리·대기 설비 정밀 청소</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>샌드블라스트·드라이아이스 공법</span></div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 bg-[#0F172A] text-white p-6 sm:p-7 rounded-2xl space-y-4">
+                                <div class="text-xs font-bold text-blue-400 uppercase">B2B 설비 복원 역량</div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>비파괴 특수 세척 공법</span><span class="text-blue-400">100%</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#2563EB] rounded-full" data-width="100%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>수처리·대기 설비 정밀 청소</span><span class="text-orange-400">97%</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#EA580C] rounded-full" data-width="97%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>긴급 야간·휴일 공정 투입</span><span class="text-emerald-400">24H</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#03C75A] rounded-full" data-width="96%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <span class="text-sm font-semibold text-slate-600">공장 화재복구 및 산업 설비 유지보수 시공 사례를 확인해 보세요.</span>
+                            <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link w-full sm:w-auto px-5 py-3 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white font-bold text-xs sm:text-sm text-center transition-colors">
+                                네이버 블로그 실제 시공 사례 보기 ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 탭 3: 공공기관·학교 시설 정밀 청소 -->
+                    <div id="tab-public" class="service-tab-panel hidden space-y-7">
+                        <div class="grid lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-3 py-1 rounded-md bg-slate-200 text-[#0F172A] text-xs font-bold">PUBLIC &amp; SCHOOL SECTOR</span>
+                                <h3 class="text-2xl sm:text-3xl font-bold text-[#0F172A]">공공기관·학교 시설 정밀 청소</h3>
+                                <p class="text-slate-600 text-sm sm:text-base leading-[1.75]">
+                                    관공서 긴급 화재 복구부터 학교 강당·다목적실의 고소 정밀 청소까지. 위생용역업 정식 인허가를 바탕으로 안전하고 투명하게 시공합니다.
+                                </p>
+                                <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>관공서 긴급 화재 복구</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>학교 강당·다목적실 정밀 청소</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>위생용역업 정식 인허가 보유</span></div>
+                                    <div class="p-3.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-[#0F172A] flex items-start gap-2"><svg class="w-4 h-4 mt-[3px] shrink-0 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>공공기관 안전·행정 기준 준수</span></div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 bg-[#0F172A] text-white p-6 sm:p-7 rounded-2xl space-y-4">
+                                <div class="text-xs font-bold text-sky-400 uppercase">공공·대기업 협력 실적</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold border border-white/10">롯데알루미늄</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold border border-white/10">대구환경공단</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold border border-white/10">전남교육청</span>
+                                    <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold border border-white/10">전국 초·중·고 강당</span>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1.5"><span>공공·관공서 정식 인허가 대응</span><span class="text-emerald-400">100%</span></div>
+                                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden"><div class="progress-fill h-full bg-[#03C75A] rounded-full" data-width="100%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <span class="text-sm font-semibold text-slate-600">관공서 및 학교 시설 정밀 청소 작업기를 확인해 보세요.</span>
+                            <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link w-full sm:w-auto px-5 py-3 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white font-bold text-xs sm:text-sm text-center transition-colors">
+                                네이버 블로그 실제 시공 사례 보기 ↗
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         Section 6. Before & After 슬라이더 + 네이버 블로그 공식 포트폴리오 카드
+    ================================================================== -->
+    <section id="before-after" class="py-20 lg:py-28 bg-[#F8FAFC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto reveal">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-blue-100 text-[#2563EB] font-bold text-xs tracking-[0.08em] uppercase mb-3">BEFORE &amp; AFTER</span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A]">
+                    직접 드래그하여 확인하는<br class="sm:hidden"> 바름의 화재 복원력
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base leading-[1.7]">
+                    가운데 파란색 핸들을 좌우로 움직여 그을음·오염 제거 전후를 비교해 보세요.
+                </p>
+            </div>
+
+            <!-- B&A 슬라이더 -->
+            <div class="mt-12 max-w-4xl mx-auto reveal">
+                <div id="ba-slider" class="ba-container rounded-3xl shadow-2xl border-4 border-white aspect-[16/10] sm:aspect-[16/9] bg-[#0F172A]">
+                    <!-- AFTER -->
+                    <div class="w-full h-full relative">
+                        <svg viewBox="0 0 800 450" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                            <rect width="800" height="450" fill="#F8FAFC"/>
+                            <rect x="0" y="330" width="800" height="120" fill="#E2E8F0"/>
+                            <line x1="0" y1="330" x2="800" y2="330" stroke="#CBD5E1" stroke-width="4"/>
+                            <rect x="80" y="70" width="220" height="180" rx="6" fill="#DBEAFE" stroke="#94A3B8" stroke-width="8"/>
+                            <line x1="190" y1="70" x2="190" y2="250" stroke="#94A3B8" stroke-width="6"/>
+                            <line x1="80" y1="160" x2="300" y2="160" stroke="#94A3B8" stroke-width="6"/>
+                            <polygon points="80,250 300,250 420,450 140,450" fill="#2563EB" opacity="0.1"/>
+                            <rect x="420" y="130" width="280" height="14" rx="4" fill="#2563EB"/>
+                            <rect x="460" y="95" width="40" height="35" rx="4" fill="#0F172A"/>
+                            <rect x="520" y="80" width="35" height="50" rx="4" fill="#60A5FA"/>
+                            <rect x="450" y="210" width="220" height="120" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="4"/>
+                            <circle cx="560" cy="270" r="32" fill="#EFF6FF" stroke="#2563EB" stroke-width="4"/>
+                            <path d="M680 80 L685 95 L700 100 L685 105 L680 120 L675 105 L660 100 L675 95 Z" fill="#2563EB"/>
+                            <path d="M360 110 L363 120 L373 123 L363 126 L360 136 L357 126 L347 123 L357 120 Z" fill="#EA580C"/>
+                        </svg>
+                        <span class="absolute top-4 right-4 sm:top-6 sm:right-6 px-4 py-1.5 rounded-full bg-[#2563EB] text-white font-bold text-xs sm:text-sm shadow-lg">
+                            AFTER · 특수 세척·탈취 복원 완료
+                        </span>
+                    </div>
+
+                    <!-- BEFORE -->
+                    <div id="ba-before-layer" class="ba-before">
+                        <svg viewBox="0 0 800 450" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                            <defs>
+                                <radialGradient id="sootGrad" cx="50%" cy="20%" r="70%">
+                                    <stop offset="0%" stop-color="#090E1A" stop-opacity="0.96"/>
+                                    <stop offset="60%" stop-color="#1E293B" stop-opacity="0.88"/>
+                                    <stop offset="100%" stop-color="#334155" stop-opacity="0.95"/>
+                                </radialGradient>
+                            </defs>
+                            <rect width="800" height="450" fill="url(#sootGrad)"/>
+                            <rect x="0" y="330" width="800" height="120" fill="#0F172A"/>
+                            <line x1="0" y1="330" x2="800" y2="330" stroke="#1E293B" stroke-width="4"/>
+                            <rect x="80" y="70" width="220" height="180" rx="6" fill="#1E293B" stroke="#090E1A" stroke-width="8"/>
+                            <line x1="190" y1="70" x2="190" y2="250" stroke="#090E1A" stroke-width="6"/>
+                            <line x1="80" y1="160" x2="300" y2="160" stroke="#090E1A" stroke-width="6"/>
+                            <ellipse cx="220" cy="70" rx="140" ry="60" fill="#020617" opacity="0.72"/>
+                            <ellipse cx="560" cy="110" rx="180" ry="85" fill="#020617" opacity="0.82"/>
+                            <ellipse cx="420" cy="240" rx="150" ry="70" fill="#0F172A" opacity="0.65"/>
+                            <rect x="420" y="130" width="280" height="14" rx="4" fill="#334155"/>
+                            <rect x="450" y="210" width="220" height="120" rx="10" fill="#1E293B" stroke="#020617" stroke-width="4"/>
+                            <circle cx="560" cy="270" r="32" fill="#0F172A" stroke="#334155" stroke-width="4"/>
+                        </svg>
+                        <span class="absolute top-4 left-4 sm:top-6 sm:left-6 px-4 py-1.5 rounded-full bg-[#EA580C] text-white font-bold text-xs sm:text-sm shadow-lg">
+                            BEFORE · 화재 그을음·오염 피해
+                        </span>
+                    </div>
+
+                    <!-- 드래그 핸들 -->
+                    <div id="ba-handle" class="ba-handle">
+                        <div class="ba-handle-btn" aria-label="복원 전후 비교 핸들">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l-3 3 3 3m8-6l3 3-3 3"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 대형 네이버 블로그 공식 포트폴리오 카드 -->
+            <div class="mt-12 max-w-4xl mx-auto reveal">
+                <div class="rounded-3xl bg-[#0F172A] text-white p-8 sm:p-10 shadow-2xl border border-slate-800 relative overflow-hidden">
+                    <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-[#03C75A]/15 blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-7">
+                        <div class="space-y-3 max-w-xl">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#03C75A]/20 border border-[#03C75A]/40 text-[#03C75A] text-xs font-bold tracking-[0.08em]">
+                                <span>N</span>
+                                <span>NAVER BLOG OFFICIAL PORTFOLIO</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-bold leading-snug">
+                                바름의 화재청소 및 설비유지보수<br class="sm:hidden"> 공식 블로그 포트폴리오
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-[1.75]">
+                                실제 주택·상가·공장 화재복구 현장 사진과 작업 후기, 설비 유지보수 시공 사례를 네이버 블로그에서 투명하게 확인하실 수 있습니다.
+                            </p>
+                        </div>
+                        <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link w-full md:w-auto shrink-0 px-7 py-4 rounded-2xl bg-[#03C75A] hover:bg-[#02B150] text-white font-bold text-sm sm:text-base shadow-xl shadow-emerald-950/40 transition-all text-center flex items-center justify-center gap-2">
+                            <span>공식 블로그 포트폴리오 보러가기 ↗</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         Section 7. 기존 특수청소 바로가기 배너 + 24시간 무료 상담 폼
+    ================================================================== -->
+    <section id="consult" class="py-20 lg:py-28 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <!-- 기존 특수청소(쓰레기집·유품정리·고독사) 바로가기 배너 -->
+            <div class="reveal rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded bg-orange-100 text-[#EA580C] text-xs font-bold mb-1.5">일반 특수청소 별도 안내</span>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0F172A]">쓰레기집 청소·유품정리·고독사 특수청소가 필요하신가요?</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-[1.7]">일반 특수청소 문의는 기존 '특수청소바름' 공식 홈페이지에서 전문 상담을 진행합니다.</p>
+                </div>
+                <button type="button" onclick="openBarmModal()" class="w-full sm:w-auto shrink-0 px-5 py-3 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-xs sm:text-sm transition-colors">
+                    특수청소바름 바로가기 ↗
+                </button>
+            </div>
+
+            <!-- 24시간 무료 상담 신청 폼 -->
+            <div>
+                <div class="text-center mb-8 reveal">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-orange-100 text-[#EA580C] font-bold text-xs tracking-[0.08em] uppercase mb-3">24H FREE CONSULTATION</span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F172A]">24시간 긴급 무료 상담 신청</h2>
+                    <p class="mt-3 text-slate-600 text-sm sm:text-base leading-[1.7]">보험 유무와 관계없이 지금 상황에 가장 유리한 복구 방향을 명쾌하게 안내해 드립니다.</p>
+                    <div class="mt-5 inline-flex flex-col sm:flex-row items-center gap-3 px-7 py-3.5 rounded-2xl bg-[#0F172A] text-white shadow-xl">
+                        <span class="text-xs sm:text-sm font-semibold text-slate-300">전국 24시간 긴급 출동 대표번호</span>
+                        <a href="tel:1544-9399" class="text-2xl sm:text-3xl font-bold text-[#F97316] hover:text-orange-400 tracking-[0.08em] transition-colors">1544-9399</a>
+                    </div>
+                </div>
+
+                <form id="consult-form" class="bg-[#F8FAFC] p-6 sm:p-10 rounded-3xl shadow-xl border border-slate-200 space-y-6 reveal">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="user-name" class="block text-sm font-bold text-[#0F172A] mb-2">고객명 / 담당자명 <span class="text-[#EA580C]">*</span></label>
+                            <input type="text" id="user-name" required placeholder="홍길동" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-200 outline-none text-sm transition-all">
+                        </div>
+                        <div>
+                            <label for="user-phone" class="block text-sm font-bold text-[#0F172A] mb-2">연락처 <span class="text-[#EA580C]">*</span></label>
+                            <input type="tel" id="user-phone" required placeholder="010-0000-0000" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-200 outline-none text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="site-type" class="block text-sm font-bold text-[#0F172A] mb-2">현장 유형 <span class="text-[#EA580C]">*</span></label>
+                            <select id="site-type" required class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition-all">
+                                <option value="가정집">가정집 (아파트·주택·원룸)</option>
+                                <option value="상가·공장">상가·공장 (화재복구·설비유지보수)</option>
+                                <option value="관공서·학교">관공서·학교 (긴급복구·정밀청소)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="insurance-status" class="block text-sm font-bold text-[#0F172A] mb-2">보험 가입 여부 <span class="text-[#EA580C]">*</span></label>
+                            <select id="insurance-status" required class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-200 outline-none text-sm font-semibold transition-all">
+                                <option value="화재보험 가입">화재보험 가입 (보장 최선 전략)</option>
+                                <option value="보험 미가입·모름">보험 미가입 / 잘 모름 (맞춤 대안 제시)</option>
+                                <option value="건물보험 확인 필요">아파트·상가 건물보험 확인 필요</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="site-memo" class="block text-sm font-bold text-[#0F172A] mb-2">문의 내용</label>
+                        <textarea id="site-memo" rows="4" placeholder="발생 지역, 피해 상황, 당장 급한 문제(숙소·의류·냄새 등)를 편하게 적어주세요." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-200 outline-none text-sm transition-all resize-none"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <button type="submit" class="flex-1 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-base shadow-lg shadow-blue-900/20 transition-all">
+                            무료 상담 접수하기
+                        </button>
+                        <a href="tel:1544-9399" class="sm:w-56 py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-base text-center transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>1544-9399</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         푸터 & 우측 하단 플로팅 버튼
+    ================================================================== -->
+    <footer class="bg-[#090E1A] text-slate-400 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-white font-bold text-2xl tracking-[0.08em]">BARM</span>
+                        <span class="text-slate-300 font-semibold text-sm">화재복구 특수청소 전문기업 바름</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-3 max-w-xl leading-[1.75]">
+                        가정집 화재복구 · B2B 공장 및 산업 설비유지보수 · 공공기관 및 학교 시설 정밀 청소 · 독립 손해사정사 협업 원스톱 행정 지원
+                    </p>
+                    <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                        <a href="tel:1544-9399" class="text-white font-bold hover:text-[#F97316] transition-colors">대표번호: 1544-9399</a>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-slate-400 text-xs sm:text-sm">직통 휴대폰: 추후 등록 예정</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-blue-400 text-xs sm:text-sm font-semibold">위생용역업 정식 인허가</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link px-4 py-3 rounded-xl bg-[#03C75A] hover:bg-[#02B150] text-white text-xs font-bold transition-colors">
+                        네이버 블로그 포트폴리오 ↗
+                    </a>
+                    <button type="button" onclick="openBarmModal()" class="px-4 py-3 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors">
+                        기존 특수청소바름 바로가기 ↗
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 화재복구 특수청소 전문기업 바름 (BARM). All rights reserved.</p>
+                <p>전국 24시간 긴급 화재복구 출동</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 우측 하단 플로팅 버튼: [1544-9399 전화] + [블로그 포트폴리오] -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+        <a href="https://blog.naver.com/barm-specialclean" target="_blank" rel="noopener noreferrer" class="naver-blog-link flex items-center gap-2 px-4 py-3 rounded-full bg-[#03C75A] hover:bg-[#02B150] text-white font-bold text-xs sm:text-sm shadow-xl transition-transform hover:scale-105">
+            <span class="px-1.5 py-0.5 rounded bg-white text-[#03C75A] font-bold text-xs leading-none">N</span>
+            <span>블로그 포트폴리오</span>
+        </a>
+        <a href="tel:1544-9399" class="flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm shadow-2xl pulse-urgent transition-transform hover:scale-105">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+            <span>1544-9399 전화</span>
+        </a>
+    </div>
+
+    <!-- 모달 1: 기존 특수청소바름 이동 안내 모달 -->
+    <div id="barm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <span class="px-3 py-1 rounded-full bg-orange-100 text-[#EA580C] text-xs font-bold">일반 특수청소 전문 페이지</span>
+                <button type="button" onclick="closeModal('barm-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">기존 특수청소바름 이동 안내</h3>
+            <p class="text-slate-600 text-[15px] leading-[1.75] mb-6">
+                쓰레기집 청소, 유품정리, 고독사 등 일반 특수청소 문의는 기존 <strong>특수청소바름 공식 홈페이지(www.barm.co.kr)</strong>에서 전문 상담을 진행하고 있습니다.
+            </p>
+            <div class="flex gap-3">
+                <button type="button" onclick="closeModal('barm-modal')" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">닫기</button>
+                <a href="https://www.barm.co.kr" target="_blank" rel="noopener noreferrer" onclick="closeModal('barm-modal')" class="flex-1 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm text-center transition-colors">이동하기 ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 2: 상담 접수 완료 모달 -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200 text-center">
+            <div class="w-16 h-16 rounded-full bg-blue-100 text-[#2563EB] flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0F172A] mb-2">무료 상담 접수가 완료되었습니다</h3>
+            <p id="submit-summary" class="text-slate-600 text-sm leading-[1.75] mb-6">
+                담당 전문가가 확인 후 입력하신 연락처로 신속하게 연락드리겠습니다.
+            </p>
+            <button type="button" onclick="closeModal('submit-modal')" class="w-full py-3.5 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm transition-colors">확인</button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         스크립트: 블로그 주소 상수, 4장면 시네마틱 릴, 탭, B&A 슬라이더, 모달
+    ================================================================== -->
+    <script>
+        // 추후 실제 '바름의 화재청소 및 설비유지보수' 네이버 블로그 주소로 여기만 교체하세요!
+        const NAVER_BLOG_URL = "https://blog.naver.com/barm-specialclean";
+
+        // 페이지 내 모든 네이버 블로그 링크에 일괄 적용
+        document.querySelectorAll('.naver-blog-link').forEach(link => {
+            link.setAttribute('href', NAVER_BLOG_URL);
+        });
+
+        // 1. 모바일 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. 스크롤 페이드인
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 3. 히어로 4장면 자동 전환 시네마틱 릴 (5초 간격)
+        const reelSlides = document.querySelectorAll('.reel-slide');
+        const reelNavBtns = document.querySelectorAll('.reel-nav-btn');
+        let currentScene = 0;
+        let isReelPlaying = true;
+        let reelTimer = null;
+
+        function renderReelScene(index) {
+            currentScene = index;
+            reelSlides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            reelNavBtns.forEach((btn, i) => {
+                if (i === index) {
+                    btn.classList.add('border-[#EA580C]', 'text-white', 'font-bold');
+                    btn.classList.remove('border-transparent', 'text-slate-400', 'font-semibold');
+                } else {
+                    btn.classList.remove('border-[#EA580C]', 'text-white', 'font-bold');
+                    btn.classList.add('border-transparent', 'text-slate-400', 'font-semibold');
+                }
+            });
+        }
+
+        function startReelAutoPlay() {
+            clearInterval(reelTimer);
+            reelTimer = setInterval(() => {
+                renderReelScene((currentScene + 1) % reelSlides.length);
+            }, 5000);
+        }
+
+        function selectReelScene(index) {
+            renderReelScene(index);
+            if (isReelPlaying) startReelAutoPlay();
+        }
+
+        function toggleReelPlay() {
+            isReelPlaying = !isReelPlaying;
+            const icon = document.getElementById('reel-toggle-icon');
+            const text = document.getElementById('reel-toggle-text');
+            if (isReelPlaying) {
+                icon.textContent = '⏸';
+                text.textContent = '일시정지';
+                startReelAutoPlay();
+            } else {
+                icon.textContent = '▶';
+                text.textContent = '재생';
+                clearInterval(reelTimer);
+            }
+        }
+        startReelAutoPlay();
+
+        // 4. 3대 핵심 서비스 섹터 탭 전환 + 진행 바 애니메이션
+        function animateTabBars(panelEl) {
+            panelEl.querySelectorAll('.progress-fill').forEach(bar => {
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = bar.getAttribute('data-width');
+                }, 60);
+            });
+        }
+
+        function switchServiceTab(tabId) {
+            document.querySelectorAll('.service-tab-panel').forEach(p => p.classList.add('hidden'));
+            const activePanel = document.getElementById(tabId);
+            activePanel.classList.remove('hidden');
+            animateTabBars(activePanel);
+
+            document.querySelectorAll('.service-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-[#0F172A]', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-[#F8FAFC]', 'text-slate-600', 'border', 'border-slate-200');
+            });
+
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-[#F8FAFC]', 'text-slate-600', 'border', 'border-slate-200');
+            activeBtn.classList.add('bg-[#0F172A]', 'text-white', 'shadow-lg');
+        }
+        window.addEventListener('load', () => {
+            animateTabBars(document.getElementById('tab-home'));
+        });
+
+        // 5. 인터랙티브 Before & After 슬라이더 (마우스 + 모바일 터치)
+        const slider = document.getElementById('ba-slider');
+        const beforeLayer = document.getElementById('ba-before-layer');
+        const handle = document.getElementById('ba-handle');
+        let isDragging = false;
+
+        function updateSlider(clientX) {
+            const rect = slider.getBoundingClientRect();
+            let pos = ((clientX - rect.left) / rect.width) * 100;
+            pos = Math.max(0, Math.min(100, pos));
+            beforeLayer.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+            handle.style.left = `${pos}%`;
+        }
+
+        slider.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+        window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        slider.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+        window.addEventListener('touchend', () => { isDragging = false; });
+
+        // 6. 모달 제어
+        function openBarmModal() {
+            document.getElementById('barm-modal').classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // 7. 간편 상담 폼 제출
+        document.getElementById('consult-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('user-name').value;
+            const phone = document.getElementById('user-phone').value;
+            const siteType = document.getElementById('site-type').value;
+            const insuranceStatus = document.getElementById('insurance-status').value;
+
+            const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            document.getElementById('submit-summary').innerHTML =
+                `<strong>${esc(name)}</strong>님의 <strong>[${esc(siteType)} / ${esc(insuranceStatus)}]</strong> 무료 상담이 정상 접수되었습니다.<br>입력하신 연락처(<strong>${esc(phone)}</strong>)로 신속하게 연락드리겠습니다.`;
+            document.getElementById('submit-modal').classList.remove('hidden');
+            this.reset();
+        });
+    </script>
+<div role="note" style="position:fixed;left:12px;bottom:12px;z-index:60;padding:6px 12px;border-radius:999px;background:rgba(15,23,42,0.88);color:#fff;font-size:12px;line-height:1.4;pointer-events:none;">시안 미리보기 · 상담 신청은 전송되지 않습니다</div>
+</body>
+</html>
